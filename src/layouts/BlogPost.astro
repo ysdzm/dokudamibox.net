@@ -32,12 +32,12 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 			data-pagefind-body
 		>
 			<div id="blog-hero"><BlogHero content={post} /></div>
+			<PostTags tags={post.data.tags} />
 			<div
 				class="mx-auto max-w-2xl prose prose-sm prose-cactus max-w-none mt-12 prose-headings:font-semibold prose-headings:text-accent-2 heading-hashes prose-th:before:content-none"
 			>
 				<slot />
 			</div>
-			<PostTags tags={post.data.tags} class="mt-8" />
 		</article>
 	</div>
 	{!!relatedPostGroups.length && (
