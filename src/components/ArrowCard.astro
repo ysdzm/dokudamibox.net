@@ -10,16 +10,23 @@ import FormattedDate from "./FormattedDate.astro";
 type Props<Tag extends HTMLTag> = {
 	post: CollectionEntry<"post">;
 	withDesc?: boolean;
+	animateToPost?: boolean;
 } & Polymorphic<{ as: Tag }>;
 
-const { as: Tag = "div", post, withDesc = false } = Astro.props;
+const { as: Tag = "div", post, withDesc = false, animateToPost = false } = Astro.props;
 const thumbnail = getPostThumbnail(post);
 ---
 
 <!-- <FormattedDate class="min-w-[120px] text-gray-600 dark:text-gray-400" date={postDate} /> -->
 <Tag>
-	<a class="group block px-4" data-astro-prefetch href={`/posts/${post.slug}/`}>
+	<a
+		class="group block px-4"
+		data-astro-prefetch
+		data-post-transition-link={animateToPost ? "" : undefined}
+		href={`/posts/${post.slug}/`}
+	>
 		<div
+			data-post-transition-card={animateToPost ? "" : undefined}
 			class="relative h-[80px] border-2 border-gray-200 transition-colors duration-300 ease-in-out group-hover:border-green-500 group-hover:bg-gray-50 dark:border-gray-700 dark:group-hover:bg-gray-700"
 		>
 			{/* 左側 */}

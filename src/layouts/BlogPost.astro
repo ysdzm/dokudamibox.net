@@ -24,14 +24,14 @@ const metaDescription = remarkPluginFrontmatter.excerpt || description;
 const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 ---
 
-<BaseLayout meta={{ articleDate, description: metaDescription, title }}>
+<BaseLayout meta={{ articleDate, description: metaDescription, title }} postTransitions>
 	<div class="gap-x-10 lg:flex lg:items-start">
 		<!-- {!!headings.length && <TOC headings={headings} />} -->
 		<article
 			class="min-w-0 flex-grow break-words border-2 border-gray-200 p-4 dark:border-gray-700 sm:p-6"
 			data-pagefind-body
 		>
-			<div id="blog-hero"><BlogHero content={post} /></div>
+			<div id="blog-hero" data-post-transition-hero><BlogHero content={post} /></div>
 			<PostTags tags={post.data.tags} />
 			<div
 				class="mx-auto max-w-2xl prose prose-sm prose-cactus max-w-none mt-12 prose-headings:font-semibold prose-headings:text-accent-2 heading-hashes prose-th:before:content-none"
@@ -48,7 +48,7 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 					<section aria-label={`Related posts tagged ${tag}`}>
 						<PostTags tags={[tag]} as="h3" class="mb-3" filter={false} />
 						<div class="not-prose space-y-4">
-							{posts.map((relatedPost) => <ArrowCard post={relatedPost} />)}
+							{posts.map((relatedPost) => <ArrowCard post={relatedPost} animateToPost />)}
 						</div>
 					</section>
 				))}

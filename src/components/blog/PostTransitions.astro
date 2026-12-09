@@ -1,0 +1,66 @@
+<style is:inline>
+	@media (prefers-reduced-motion: no-preference) {
+		@view-transition {
+			navigation: auto;
+		}
+	}
+
+	::view-transition-group(root) {
+		animation-duration: 220ms;
+	}
+
+	::view-transition-group(post-entry) {
+		animation-duration: 360ms;
+		animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+</style>
+
+<script is:inline>
+	(() => {
+		function markEntry(transition, otherUrl, relatedRole) {
+			if (!transition || !otherUrl) return;
+
+			const otherPage = new URL(otherUrl);
+			if (otherPage.origin !== location.origin || otherPage.pathname === location.pathname) return;
+
+			const hero = document.querySelector("[data-post-transition-hero]");
+			const otherPageIsPostList = otherPage.pathname === "/" || /^\/posts(?:\/\d+)?\/?$/.test(otherPage.pathname);
+			const otherPageIsArticle = /^\/posts\/[^/]+\/?$/.test(otherPage.pathname) && !otherPageIsPostList;
+
+			let entry;
+			if (hero && (otherPageIsPostList || (otherPageIsArticle && relatedRole === "hero"))) {
+				entry = hero;
+			} else if (otherPageIsArticle && (!hero || relatedRole === "card")) {
+				entry = Array.from(document.querySelectorAll("[data-post-transition-link]"))
+					.find((link) => link.pathname === otherPage.pathname)
+					?.querySelector("[data-post-transition-card]");
+			}
+			if (!entry) return;
+
+			entry.style.viewTransitionName = "post-entry";
+			const clearName = () => entry.style.removeProperty("view-transition-name");
+			transition.finished.then(clearName, clearName);
+		}
+
+		function articleRole(activation, leaving) {
+			if (activation?.navigationType === "push" || activation?.navigationType === "replace") {
+				return leaving ? "card" : "hero";
+			}
+
+			const fromIndex = activation?.from?.index;
+			const toIndex = activation?.entry?.index;
+			if (activation?.navigationType === "traverse" && fromIndex >= 0 && toIndex >= 0) {
+				return leaving === (toIndex > fromIndex) ? "card" : "hero";
+			}
+		}
+
+		window.addEventListener("pageswap", (event) => {
+			const activation = event.activation;
+			markEntry(event.viewTransition, activation?.entry?.url, articleRole(activation, true));
+		});
+		window.addEventListener("pagereveal", (event) => {
+			const activation = window.navigation?.activation;
+			markEntry(event.viewTransition, activation?.from?.url, articleRole(activation, false));
+		});
+	})();
+</script>

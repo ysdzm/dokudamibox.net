@@ -1,12 +1,13 @@
 ---
 import BaseHead from "@/components/BaseHead.astro";
+import PostTransitions from "@/components/blog/PostTransitions.astro";
 import SkipLink from "@/components/SkipLink.astro";
 import ThemeProvider from "@/components/ThemeProvider.astro";
 import Footer from "@/components/layout/Footer.astro";
 import Header from "@/components/layout/Header.astro";
 import { siteConfig } from "@/site-config";
 
-const { meta } = Astro.props;  // Astro.propsからmetaを取得
+const { meta, postTransitions = false } = Astro.props;  // Astro.propsからmetaを取得
 
 // metaが存在しない場合にデフォルト値を使う
 const {
@@ -26,6 +27,7 @@ const {
       ogImage={ogImage} 
       title={title} 
     />
+    {postTransitions && <PostTransitions />}
   </head>
   <body>
     <ThemeProvider />

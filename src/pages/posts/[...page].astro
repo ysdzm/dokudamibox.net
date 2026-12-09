@@ -76,7 +76,7 @@ const paginationProps = {
 };
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} postTransitions>
 	<div class="
 		prose-sm
 		prose-cactus
@@ -93,7 +93,7 @@ const paginationProps = {
 						<h2 class="year-heading flex items-center">{row.year}</h2>
 					) : (
 						<div class="not-prose">
-							<ArrowCard post={row.post} />
+							<ArrowCard post={row.post} animateToPost />
 						</div>
 					),
 				)}
