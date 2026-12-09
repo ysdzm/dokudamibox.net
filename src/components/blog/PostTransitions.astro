@@ -24,7 +24,10 @@
 			if (otherPage.origin !== location.origin || otherPage.pathname === location.pathname) return;
 
 			const hero = document.querySelector("[data-post-transition-hero]");
-			const otherPageIsPostList = otherPage.pathname === "/" || /^\/posts(?:\/\d+)?\/?$/.test(otherPage.pathname);
+			const otherPageIsPostList =
+				otherPage.pathname === "/" ||
+				/^\/posts(?:\/\d+)?\/?$/.test(otherPage.pathname) ||
+				/^\/tags\/[^/]+(?:\/\d+)?\/?$/.test(otherPage.pathname);
 			const otherPageIsArticle = /^\/posts\/[^/]+\/?$/.test(otherPage.pathname) && !otherPageIsPostList;
 
 			let entry;

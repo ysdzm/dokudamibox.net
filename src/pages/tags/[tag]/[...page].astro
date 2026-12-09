@@ -49,7 +49,7 @@ const paginationProps = {
 };
 ---
 
-<PageLayout meta={meta}>
+<PageLayout meta={meta} postTransitions>
 	<div class="
 	prose-sm
 	prose-cactus
@@ -70,7 +70,7 @@ const paginationProps = {
 					// <li class="flex flex-col flex-wrap gap-2 sm:flex-row [&_q]:basis-full">
 					// 	<PostPreview as="h2" post={p} withDesc />
 					// </li>
-					<ArrowCard post={p} />
+					<ArrowCard post={p} animateToPost />
 				))
 			}
 		</div>
