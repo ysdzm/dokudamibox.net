@@ -76,5 +76,21 @@ const paginationProps = {
 		</div>
 		<Pagination {...paginationProps} />
 	</section>
+	{
+		tag === "つくば" && page.currentPage === 1 && (
+			<div class="not-prose mt-8 text-center" data-pagefind-ignore>
+				<a class="inline-block max-w-full" href="https://love.tsukuba-ac.net/">
+					<img
+						alt="つくばへよく行きます。つくばのほうが楽しいので。"
+						class="h-auto max-w-full"
+						height="80"
+						loading="lazy"
+						src="/tsukuba-love1.png"
+						width="400"
+					/>
+				</a>
+			</div>
+		)
+	}
 	</div>
 </PageLayout>
