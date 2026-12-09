@@ -1,26 +1,59 @@
 ---
-import type { GetStaticPaths, Page } from "astro";
+import type { GetStaticPaths } from "astro";
 import type { CollectionEntry } from "astro:content";
 
 import ArrowCard from "@/components/ArrowCard.astro";
 import Pagination from "@/components/Paginator.astro";
-import { getAllPosts, getUniqueTags, groupPostsByYear, sortMDByDate } from "@/data/post";
+import { getAllPosts, getUniqueTags, getPostSortDate, sortMDByDate } from "@/data/post";
 import PageLayout from "@/layouts/Base.astro";
 
-export const getStaticPaths = (async ({ paginate }) => {
-	const MAX_POSTS_PER_PAGE = 8;
+type PostRow = { year: number } | { post: CollectionEntry<"post"> };
+
+export const getStaticPaths = (async () => {
+	const rowsPerPage = 9;
 	const allPosts = await getAllPosts();
 	const allPostsByDate = sortMDByDate(allPosts);
 	const uniqueTags = getUniqueTags(allPosts);
-	return paginate(allPostsByDate, { pageSize: MAX_POSTS_PER_PAGE, props: { uniqueTags } });
+	const pages: PostRow[][] = [];
+	let rows: PostRow[] = [];
+	let previousYear: number | undefined;
+
+	for (const post of allPostsByDate) {
+		const year = getPostSortDate(post).getFullYear();
+		const requiredRows = year === previousYear ? 1 : 2;
+		if (rows.length + requiredRows > rowsPerPage) {
+			pages.push(rows);
+			rows = [];
+		}
+		if (!rows.length || year !== previousYear) {
+			rows.push({ year });
+		}
+		rows.push({ post });
+		previousYear = year;
+	}
+	pages.push(rows);
+
+	return pages.map((rows, index) => ({
+		params: { page: index === 0 ? undefined : String(index + 1) },
+		props: {
+			rows,
+			rowsPerPage,
+			uniqueTags,
+			prevUrl: index === 0 ? undefined : index === 1 ? "/posts/" : `/posts/${index}/`,
+			nextUrl: index + 1 < pages.length ? `/posts/${index + 2}/` : undefined,
+		},
+	}));
 }) satisfies GetStaticPaths;
 
 interface Props {
-	page: Page<CollectionEntry<"post">>;
+	rows: PostRow[];
+	rowsPerPage: number;
 	uniqueTags: string[];
+	prevUrl?: string;
+	nextUrl?: string;
 }
 
-const { page, uniqueTags } = Astro.props;
+const { rows, rowsPerPage, uniqueTags, prevUrl, nextUrl } = Astro.props;
 
 const meta = {
 	description: "Read my collection of posts and the things that interest me",
@@ -28,22 +61,19 @@ const meta = {
 };
 
 const paginationProps = {
-	...(page.url.prev && {
+	...(prevUrl && {
 		prevUrl: {
 			text: `← Previous Page`,
-			url: page.url.prev,
+			url: prevUrl,
 		},
 	}),
-	...(page.url.next && {
+	...(nextUrl && {
 		nextUrl: {
 			text: `Next Page →`,
-			url: page.url.next,
+			url: nextUrl,
 		},
 	}),
 };
-
-const groupedByYear = groupPostsByYear(page.data);
-const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 ---
 
 <PageLayout meta={meta}>
@@ -57,16 +87,17 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 	<h1 class="title ">Posts</h1>
 	<div>
 		<section aria-label="Blog post list">
-			{
-				descYearKeys.map((yearKey) => (
-					<h2>{yearKey}</h2>
-					<div class="space-y-4 not-prose">
-						{groupedByYear[yearKey]?.map((p) => (
-							<ArrowCard post={p} />
-						))}
-					</div>
-				))
-			}
+			<div class="post-rows grid gap-4" style={`--rows-per-page: ${rowsPerPage}`}>
+				{rows.map((row) =>
+					"year" in row ? (
+						<h2 class="year-heading flex items-center">{row.year}</h2>
+					) : (
+						<div class="not-prose">
+							<ArrowCard post={row.post} />
+						</div>
+					),
+				)}
+			</div>
 			<Pagination {...paginationProps} />
 		</section>
 		{
@@ -115,3 +146,13 @@ const descYearKeys = Object.keys(groupedByYear).sort((a, b) => +b - +a);
 	</div>
 </div>
 </PageLayout>
+
+<style>
+	.post-rows {
+		grid-template-rows: repeat(var(--rows-per-page), 80px);
+	}
+
+	.year-heading {
+		margin-block: 0;
+	}
+</style>
