@@ -1,6 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 
 export interface RelatedPostGroup {
+	morePosts: CollectionEntry<"post">[];
 	tag: string;
 	posts: CollectionEntry<"post">[];
 }
@@ -24,14 +25,24 @@ export function getRelatedPostGroups(
 	tags.sort((a, b) => Number(/^\d{4}$/.test(a)) - Number(/^\d{4}$/.test(b)));
 
 	const shownSlugs = new Set<string>();
-	return tags
+	const groups = tags
 		.map((tag) => {
-			const relatedPosts = candidates
-				.filter((candidate) => candidate.data.tags.includes(tag) && !shownSlugs.has(candidate.slug))
-				.slice(0, Math.max(0, limitPerTag));
+			const matchingPosts = candidates.filter(
+				(candidate) => candidate.data.tags.includes(tag) && !shownSlugs.has(candidate.slug),
+			);
+			const relatedPosts = matchingPosts.slice(0, Math.max(0, limitPerTag));
 
 			for (const candidate of relatedPosts) shownSlugs.add(candidate.slug);
 			return { tag, posts: relatedPosts };
 		})
 		.filter((group) => group.posts.length > 0);
+
+	// Reserve the initially visible cards before assigning any additional posts.
+	return groups.map((group) => {
+		const morePosts = candidates.filter(
+			(candidate) => candidate.data.tags.includes(group.tag) && !shownSlugs.has(candidate.slug),
+		);
+		for (const candidate of morePosts) shownSlugs.add(candidate.slug);
+		return { ...group, morePosts };
+	});
 }

@@ -44,11 +44,26 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 		<section aria-label="Related Posts" class="mt-8 w-full" data-pagefind-ignore>
 			<h2 class="heading-hashes font-semibold text-accent-2">Related Posts</h2>
 			<div class="mt-4 space-y-8">
-				{relatedPostGroups.map(({ tag, posts }) => (
+				{relatedPostGroups.map(({ morePosts, tag, posts }) => (
 					<section aria-label={`Related posts tagged ${tag}`}>
 						<PostTags tags={[tag]} as="h3" class="mb-3" filter={false} />
-						<div class="not-prose space-y-4">
+						<div class="not-prose grid gap-4" data-related-post-list>
 							{posts.map((relatedPost) => <ArrowCard post={relatedPost} animateToPost />)}
+							{morePosts.map((relatedPost) => (
+								<div data-related-post-extra hidden>
+									<ArrowCard post={relatedPost} animateToPost />
+								</div>
+							))}
+							{morePosts.length > 0 && (
+								<button
+									type="button"
+									class="cactus-link justify-self-center border-2 border-gray-200 px-3 py-1 text-sm font-semibold text-green-700 dark:border-gray-700 dark:text-green-400"
+									aria-label={`and more related posts tagged ${tag}`}
+									data-related-post-more
+								>
+									and more ...
+								</button>
+							)}
 						</div>
 					</section>
 				))}
@@ -76,6 +91,27 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 </BaseLayout>
 
 <script>
+	document.addEventListener("click", (event) => {
+		const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+			"[data-related-post-more]",
+		);
+		const list = button?.closest("[data-related-post-list]");
+		if (!button || !list) return;
+
+		const remaining = list.querySelectorAll<HTMLElement>("[data-related-post-extra][hidden]");
+		const nextPosts = Array.from(remaining).slice(0, 3);
+		const previousHeight = list.getBoundingClientRect().height;
+		for (const card of nextPosts) card.hidden = false;
+		const addedHeight = list.getBoundingClientRect().height - previousHeight;
+
+		if (remaining.length <= nextPosts.length) button.hidden = true;
+		nextPosts[0]?.querySelector("a")?.focus({ preventScroll: true });
+		window.scrollBy({
+			top: addedHeight,
+			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+		});
+	});
+
 	const scrollBtn = document.getElementById("to-top-btn") as HTMLButtonElement;
 	const targetHeader = document.getElementById("blog-hero") as HTMLDivElement;
 
