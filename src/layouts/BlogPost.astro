@@ -58,10 +58,9 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 								<button
 									type="button"
 									class="cursor-pointer justify-self-center underline"
-									aria-label={`and more related posts tagged ${tag}`}
 									data-related-post-more
 								>
-									and more ...
+									ほか{morePosts.length}件をすべて表示<span class="sr-only">（{tag}）</span>
 								</button>
 							)}
 						</div>
@@ -99,13 +98,12 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 		if (!button || !list) return;
 
 		const remaining = list.querySelectorAll<HTMLElement>("[data-related-post-extra][hidden]");
-		const nextPosts = Array.from(remaining).slice(0, 3);
 		const previousHeight = list.getBoundingClientRect().height;
-		for (const card of nextPosts) card.hidden = false;
+		for (const card of remaining) card.hidden = false;
 		const addedHeight = list.getBoundingClientRect().height - previousHeight;
 
-		if (remaining.length <= nextPosts.length) button.hidden = true;
-		nextPosts[0]?.querySelector("a")?.focus({ preventScroll: true });
+		button.remove();
+		remaining[0]?.querySelector("a")?.focus({ preventScroll: true });
 		window.scrollBy({
 			top: addedHeight,
 			behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
