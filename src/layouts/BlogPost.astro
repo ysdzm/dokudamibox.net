@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 
 import ArrowCard from "@/components/ArrowCard.astro";
 import BlogHero from "@/components/blog/Hero.astro";
+import ImageZoom from "@/components/blog/ImageZoom.astro";
 // import TOC from "@/components/blog/TOC.astro";
 import { getAllPosts } from "@/data/post";
 import { getRelatedPostGroups } from "../utils/relatedPosts";
@@ -39,6 +40,7 @@ const relatedPostGroups = getRelatedPostGroups(post, await getAllPosts());
 				<slot />
 			</div>
 		</article>
+		<ImageZoom />
 	</div>
 	{!!relatedPostGroups.length && (
 		<section aria-label="Related Posts" class="mt-8 w-full" data-pagefind-ignore>

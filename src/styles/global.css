@@ -192,3 +192,21 @@ a[href^="/tags/"] {
 	max-width: 100%;
 	height: auto;
 }
+
+.image-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 300px);
+	gap: 16px;
+	align-items: start;
+	margin-block: 2em;
+}
+
+.image-grid > img {
+	margin: 0;
+}
+
+@media (min-width: 640px) {
+	.image-grid {
+		grid-template-columns: repeat(2, minmax(0, 300px));
+	}
+}

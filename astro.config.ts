@@ -9,6 +9,7 @@ import rehypeExternalLinks from "rehype-external-links";
 import remarkUnwrapImages from "remark-unwrap-images";
 
 import { expressiveCodeOptions } from "./src/site.config";
+import { remarkImageGrid } from "./src/utils/remark-image-grid";
 import { remarkReadingTime } from "./src/utils/remark-reading-time";
 
 // https://astro.build/config
@@ -36,7 +37,7 @@ export default defineConfig({
 				},
 			],
 		],
-		remarkPlugins: [remarkUnwrapImages, remarkReadingTime],
+		remarkPlugins: [remarkUnwrapImages, remarkImageGrid, remarkReadingTime],
 		remarkRehype: {
 			footnoteLabelProperties: {
 				className: [""],
