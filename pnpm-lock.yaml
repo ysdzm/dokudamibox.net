@@ -10,25 +10,25 @@ importers:
     dependencies:
       '@astrojs/mdx':
         specifier: 2.2.4
-        version: 2.2.4(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+        version: 2.2.4(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       '@astrojs/rss':
         specifier: 4.0.5
         version: 4.0.5
       '@astrojs/sitemap':
-        specifier: 3.1.2
-        version: 3.1.2
+        specifier: 3.7.8
+        version: 3.7.8
       '@astrojs/tailwind':
         specifier: 5.1.0
-        version: 5.1.0(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))(tailwindcss@3.4.3)
+        version: 5.1.0(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))(tailwindcss@3.4.3)
       astro:
         specifier: 4.5.16
-        version: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+        version: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
       astro-embed:
         specifier: ^0.7.2
-        version: 0.7.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+        version: 0.7.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       astro-expressive-code:
         specifier: ^0.41.2
-        version: 0.41.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+        version: 0.41.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       astro-icon:
         specifier: ^1.1.5
         version: 1.1.5
@@ -247,8 +247,8 @@ packages:
   '@astrojs/rss@4.0.5':
     resolution: {integrity: sha512-IyJVL6z09AQtxbgLaAwebT3T5YKe4oTHDesqydJv1KLHw+zEzzMCFuuNsEyxjiqu7df9+DDCpDXLj/WRiEUXvw==}
 
-  '@astrojs/sitemap@3.1.2':
-    resolution: {integrity: sha512-FxOJldIl5ltZ5CNjocQxHkAO9orwHBjqtaU28o4smobp9vowS0nbGp+I9CrPxkzWdl1crSDm9vjL9tnvG1DSug==}
+  '@astrojs/sitemap@3.7.8':
+    resolution: {integrity: sha512-lr8eMIai3zuuLKhDMFsiCyw7TzE4yZnoVD75Y8rXRCADeRepu+vVYFHCjFWLy0W2CYHoGALjgHHANCme/9QU0A==}
 
   '@astrojs/tailwind@5.1.0':
     resolution: {integrity: sha512-BJoCDKuWhU9FT2qYg+fr6Nfb3qP4ShtyjXGHKA/4mHN94z7BGcmauQK23iy+YH5qWvTnhqkd6mQPQ1yTZTe9Ig==}
@@ -1218,14 +1218,11 @@ packages:
   '@types/nlcst@1.0.4':
     resolution: {integrity: sha512-ABoYdNQ/kBSsLvZAekMhIPMQ3YUZvavStpKYs7BjLLuKVmIMA0LUgZ7b54zzuWJRbHF80v1cNf4r90Vd6eMQDg==}
 
-  '@types/node@17.0.45':
-    resolution: {integrity: sha512-w+tIMs3rq2afQdsPJlODhoUEKzFP1ayaoyl1CcnwtIlsVe7K7bA1NGm4s3PraqTLlXnbIN84zuBlxBWo1u9BLw==}
+  '@types/node@18.19.130':
+    resolution: {integrity: sha512-GRaXQx6jGfL8sKfaIDD6OupbIHBr9jv7Jnaml9tB7l4v068PAOXqfcujMMo5PhbIs6ggR1XODELqahT2R8v0fg==}
 
-  '@types/node@18.19.48':
-    resolution: {integrity: sha512-7WevbG4ekUcRQSZzOwxWgi5dZmTak7FaxXDoW7xVxPBmKx1rTzfmRLkeCgJzcbBnOV2dkhAPc8cCeT6agocpjg==}
-
-  '@types/node@22.13.1':
-    resolution: {integrity: sha512-jK8uzQlrvXqEU91UxiK5J7pKHyzgnI1Qnl0QDHIgVGuolJhRb9EEl28Cj9b3rGR8B2lhFCtvIm5os8lFnO/1Ew==}
+  '@types/node@26.6.12':
+    resolution: {integrity: sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==}
 
   '@types/sax@1.2.7':
     resolution: {integrity: sha512-rO73L89PJxeYM3s3pPPjiPgVVcymqU490g0YO5n5By0k2Erzj6tay/4lr1CHAAU4JyOWd1rpQ8bCf6cZfHU96A==}
@@ -4246,8 +4243,9 @@ packages:
     resolution: {integrity: sha512-0SbjchvDrDbeXeQgxWVtSWxww7qcFgk3DtSE2/blHOSlLsSHwIqO2fCrtVa/EudJ7Eqno8A33QNx56rUyGbLuw==}
     engines: {node: '>=16'}
 
-  sax@1.3.0:
-    resolution: {integrity: sha512-0s+oAmw9zLl1V1cS9BtZN7JAd0cW5e0QH4W3LWEK6a4LaLEA2OTpGYWDY+6XasBLtz6wkm3u1xRw95mRuJ59WA==}
+  sax@1.8.1:
+    resolution: {integrity: sha512-eeTfYeNqx5qwVmnVcjreqzKR0tI7o/eTIKSEUjD3Wwje1jnjM0tJSvt4uCgn3HuXbBe7gC58sGhMklF6uCSOpQ==}
+    engines: {node: '>=11.0.0'}
 
   scslre@0.3.0:
     resolution: {integrity: sha512-3A6sD0WYP7+QrjbfNA2FN3FsOaGGFoekCVgTyypy53gPxhbkCIjtO6YWgdrfM+n/8sI8JeXZOIxsHjMTNxQ4nQ==}
@@ -4361,9 +4359,9 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  sitemap@7.1.1:
-    resolution: {integrity: sha512-mK3aFtjz4VdJN0igpIJrinf3EO8U8mxOPsTBzSsy06UtjZQJ3YY3o3Xa7zSc5nMqcMrRwlChHZ18Kxg0caiPBg==}
-    engines: {node: '>=12.0.0', npm: '>=5.6.0'}
+  sitemap@10.0.0:
+    resolution: {integrity: sha512-KSjl4H4KBEnGX5KXgzInPAycdOFhwLar0EmksDcYn6NqW2O+zLiMGeV2THE6tpuv3LCVdv+6xsSo2SWLGaBDKw==}
+    engines: {node: '>=22.22.1', npm: '>=10.8.2'}
     hasBin: true
 
   slash@3.0.0:
@@ -4694,8 +4692,8 @@ packages:
   undici-types@5.26.5:
     resolution: {integrity: sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA==}
 
-  undici-types@6.20.0:
-    resolution: {integrity: sha512-Ny6QZ2Nju20vw1SRHe3d9jVu6gJ+4e3+MMpqu7pqE5HT6WsTSlce++GQmK5UXS8mzV8DSYHrQH+Xrf2jVcuKNg==}
+  undici-types@8.9.0:
+    resolution: {integrity: sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==}
 
   undici@6.21.1:
     resolution: {integrity: sha512-q/1rj5D0/zayJB2FraXdaWxbhWiNKDvu8naDT2dl1yTlvJp4BLtOcp2a5BvgGNQpYYJzau7tf1WgKv3b+7mqpQ==}
@@ -5069,6 +5067,9 @@ packages:
   zod@3.22.4:
     resolution: {integrity: sha512-iC+8Io04lddc+mVqQ9AZ7OQ2MrUKGN+oIQyq1vemgt46jwCwLfhq7/pwnBnNXXXZb8VTVLKwp9EDkx+ryxIWmg==}
 
+  zod@4.6.7:
+    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==}
 
@@ -5090,38 +5091,38 @@ snapshots:
 
   '@antfu/utils@8.1.0': {}
 
-  '@astro-community/astro-embed-integration@0.7.1(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))':
+  '@astro-community/astro-embed-integration@0.7.1(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))':
     dependencies:
       '@astro-community/astro-embed-link-preview': 0.2.1
-      '@astro-community/astro-embed-twitter': 0.5.4(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
-      '@astro-community/astro-embed-vimeo': 0.3.7(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
-      '@astro-community/astro-embed-youtube': 0.5.3(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+      '@astro-community/astro-embed-twitter': 0.5.4(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
+      '@astro-community/astro-embed-vimeo': 0.3.7(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
+      '@astro-community/astro-embed-youtube': 0.5.3(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       '@types/unist': 2.0.10
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
-      astro-auto-import: 0.4.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
+      astro-auto-import: 0.4.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       unist-util-select: 4.0.3
 
   '@astro-community/astro-embed-link-preview@0.2.1':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
 
-  '@astro-community/astro-embed-twitter@0.5.4(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))':
+  '@astro-community/astro-embed-twitter@0.5.4(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
 
   '@astro-community/astro-embed-utils@0.1.3':
     dependencies:
       linkedom: 0.14.26
 
-  '@astro-community/astro-embed-vimeo@0.3.7(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))':
+  '@astro-community/astro-embed-vimeo@0.3.7(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))':
     dependencies:
       '@astro-community/astro-embed-utils': 0.1.3
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
 
-  '@astro-community/astro-embed-youtube@0.5.3(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))':
+  '@astro-community/astro-embed-youtube@0.5.3(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))':
     dependencies:
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
       lite-youtube-embed: 0.3.3
 
   '@astrojs/astro2tsx@0.1.3(@emnapi/runtime@0.45.0)':
@@ -5198,12 +5199,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@astrojs/mdx@2.2.4(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))':
+  '@astrojs/mdx@2.2.4(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))':
     dependencies:
       '@astrojs/markdown-remark': 5.0.0
       '@mdx-js/mdx': 3.0.1
       acorn: 8.11.3
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
       es-module-lexer: 1.5.0
       estree-util-visit: 2.0.0
       github-slugger: 2.0.0
@@ -5228,14 +5229,14 @@ snapshots:
       fast-xml-parser: 4.3.4
       kleur: 4.1.5
 
-  '@astrojs/sitemap@3.1.2':
+  '@astrojs/sitemap@3.7.8':
     dependencies:
-      sitemap: 7.1.1
-      zod: 3.22.4
+      sitemap: 10.0.0
+      zod: 4.6.7
 
-  '@astrojs/tailwind@5.1.0(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))(tailwindcss@3.4.3)':
+  '@astrojs/tailwind@5.1.0(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))(tailwindcss@3.4.3)':
     dependencies:
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
       autoprefixer: 10.4.21(postcss@8.5.3)
       postcss: 8.5.3
       postcss-load-config: 4.0.2(postcss@8.5.3)
@@ -6083,19 +6084,17 @@ snapshots:
     dependencies:
       '@types/unist': 2.0.11
 
-  '@types/node@17.0.45': {}
-
-  '@types/node@18.19.48':
+  '@types/node@18.19.130':
     dependencies:
       undici-types: 5.26.5
 
-  '@types/node@22.13.1':
+  '@types/node@26.6.12':
     dependencies:
-      undici-types: 6.20.0
+      undici-types: 8.9.0
 
   '@types/sax@1.2.7':
     dependencies:
-      '@types/node': 17.0.45
+      '@types/node': 26.6.12
 
   '@types/semver@7.5.7': {}
 
@@ -6103,7 +6102,7 @@ snapshots:
 
   '@types/tar@6.1.13':
     dependencies:
-      '@types/node': 22.13.1
+      '@types/node': 26.6.12
       minipass: 4.2.8
 
   '@types/unist@2.0.10': {}
@@ -6118,7 +6117,7 @@ snapshots:
 
   '@types/yauzl@2.10.3':
     dependencies:
-      '@types/node': 22.13.1
+      '@types/node': 26.6.12
     optional: true
 
   '@typescript-eslint/eslint-plugin@7.5.0(@typescript-eslint/parser@7.5.0(eslint@8.57.0)(typescript@5.4.4))(eslint@8.57.0)(typescript@5.4.4)':
@@ -6551,20 +6550,20 @@ snapshots:
 
   astring@1.8.6: {}
 
-  astro-auto-import@0.4.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4)):
+  astro-auto-import@0.4.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4)):
     dependencies:
-      '@types/node': 18.19.48
+      '@types/node': 18.19.130
       acorn: 8.11.3
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
 
-  astro-embed@0.7.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4)):
+  astro-embed@0.7.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4)):
     dependencies:
-      '@astro-community/astro-embed-integration': 0.7.1(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
+      '@astro-community/astro-embed-integration': 0.7.1(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
       '@astro-community/astro-embed-link-preview': 0.2.1
-      '@astro-community/astro-embed-twitter': 0.5.4(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
-      '@astro-community/astro-embed-vimeo': 0.3.7(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
-      '@astro-community/astro-embed-youtube': 0.5.3(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4))
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      '@astro-community/astro-embed-twitter': 0.5.4(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
+      '@astro-community/astro-embed-vimeo': 0.3.7(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
+      '@astro-community/astro-embed-youtube': 0.5.3(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4))
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
 
   astro-eslint-parser@0.16.3:
     dependencies:
@@ -6598,9 +6597,9 @@ snapshots:
       - supports-color
       - typescript
 
-  astro-expressive-code@0.41.2(astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4)):
+  astro-expressive-code@0.41.2(astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4)):
     dependencies:
-      astro: 4.5.16(@types/node@22.13.1)(typescript@5.4.4)
+      astro: 4.5.16(@types/node@26.6.12)(typescript@5.4.4)
       rehype-expressive-code: 0.41.2
 
   astro-icon@1.1.5:
@@ -6612,7 +6611,7 @@ snapshots:
       - debug
       - supports-color
 
-  astro@4.5.16(@types/node@22.13.1)(typescript@5.4.4):
+  astro@4.5.16(@types/node@26.6.12)(typescript@5.4.4):
     dependencies:
       '@astrojs/compiler': 2.7.1
       '@astrojs/internal-helpers': 0.4.0
@@ -6670,8 +6669,8 @@ snapshots:
       tsconfck: 3.0.3(typescript@5.4.4)
       unist-util-visit: 5.0.0
       vfile: 6.0.1
-      vite: 5.2.8(@types/node@22.13.1)
-      vitefu: 0.2.5(vite@5.2.8(@types/node@22.13.1))
+      vite: 5.2.8(@types/node@26.6.12)
+      vitefu: 0.2.5(vite@5.2.8(@types/node@26.6.12))
       which-pm: 2.1.1
       yargs-parser: 21.1.1
       zod: 3.22.4
@@ -10056,7 +10055,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       yoga-wasm-web: 0.3.3
 
-  sax@1.3.0: {}
+  sax@1.8.1: {}
 
   scslre@0.3.0:
     dependencies:
@@ -10231,12 +10230,11 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  sitemap@7.1.1:
+  sitemap@10.0.0:
     dependencies:
-      '@types/node': 17.0.45
+      '@types/node': 26.6.12
       '@types/sax': 1.2.7
-      arg: 5.0.2
-      sax: 1.3.0
+      sax: 1.8.1
 
   slash@3.0.0: {}
 
@@ -10648,7 +10646,7 @@ snapshots:
 
   undici-types@5.26.5: {}
 
-  undici-types@6.20.0: {}
+  undici-types@8.9.0: {}
 
   undici@6.21.1: {}
 
@@ -10800,18 +10798,18 @@ snapshots:
       '@types/unist': 3.0.3
       vfile-message: 4.0.2
 
-  vite@5.2.8(@types/node@22.13.1):
+  vite@5.2.8(@types/node@26.6.12):
     dependencies:
       esbuild: 0.20.2
       postcss: 8.5.3
       rollup: 4.14.1
     optionalDependencies:
-      '@types/node': 22.13.1
+      '@types/node': 26.6.12
       fsevents: 2.3.3
 
-  vitefu@0.2.5(vite@5.2.8(@types/node@22.13.1)):
+  vitefu@0.2.5(vite@5.2.8(@types/node@26.6.12)):
     optionalDependencies:
-      vite: 5.2.8(@types/node@22.13.1)
+      vite: 5.2.8(@types/node@26.6.12)
 
   volar-service-css@0.0.71(@volar/language-service@2.4.30(typescript@5.4.4)):
     dependencies:
@@ -11101,5 +11099,7 @@ snapshots:
       zod: 3.22.4
 
   zod@3.22.4: {}
+
+  zod@4.6.7: {}
 
   zwitch@2.0.4: {}
